@@ -33,3 +33,22 @@ export interface XpEvent {
   reason: XpReason;
   createdAt: string;
 }
+
+export type Cadence = "daily" | "weekly" | "monthly";
+export type HabitStatus = "active" | "archived";
+
+export interface Habit {
+  id: string;
+  title: string;
+  description: string | null;
+  cadence: Cadence;
+  status: HabitStatus;
+  createdAt: string;
+}
+
+export interface Goal {
+  id: string;
+  text: string;
+  status: HabitStatus;
+  createdAt: string;
+}

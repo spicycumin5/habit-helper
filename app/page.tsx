@@ -1,15 +1,31 @@
 import { getDashboardData } from "@/lib/data";
+import { getDashboardHabits, getActiveGoals } from "@/lib/habitsData";
 import LevelBadge from "@/components/LevelBadge";
 import Banner from "@/components/Banner";
 import StreakCalendar from "@/components/StreakCalendar";
 import XpSparkline from "@/components/XpSparkline";
+import QuoteBanner from "@/components/QuoteBanner";
+import GoalsCard from "@/components/GoalsCard";
+import HabitSection from "@/components/HabitSection";
 
 export default function DashboardPage() {
   const data = getDashboardData();
+  const habits = getDashboardHabits();
+  const goals = getActiveGoals();
 
   return (
     <div className="flex flex-col gap-6">
       <Banner overdue={data.overdueMilestones} dueToday={data.todaysMilestones} />
+
+      <QuoteBanner />
+
+      <GoalsCard goals={goals} />
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        <HabitSection title="Today" cadence="daily" habits={habits.daily} />
+        <HabitSection title="This Week" cadence="weekly" habits={habits.weekly} />
+        <HabitSection title="This Month" cadence="monthly" habits={habits.monthly} />
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <LevelBadge level={data.level} totalXp={data.totalXp} />
